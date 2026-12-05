@@ -245,9 +245,11 @@ runs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ~/.local/bin/aptu
-        key: aptu-${{ steps.resolve-version.outputs.version }}-${{ runner.os }}-${{ runner.arch }}
+        # The cached path is under $HOME, which differs between hosted and
+        # self-hosted runners; never restore across environments or archs.
+        key: aptu-${{ steps.resolve-version.outputs.version }}-${{ runner.os }}-${{ runner.arch }}-${{ runner.environment }}
         restore-keys: |
-          aptu-${{ steps.resolve-version.outputs.version }}-${{ runner.os }}-
+          aptu-${{ steps.resolve-version.outputs.version }}-${{ runner.os }}-${{ runner.arch }}-${{ runner.environment }}-
 
     - name: Install aptu binary
       id: install-aptu
