@@ -1,6 +1,6 @@
 # Aptu - Rust CLI [Production]
 
-AI-powered OSS issue triage and PR review. Contributions are recorded to history.json; there is no viewer command.
+Contributions are recorded to history.json; there is no viewer command.
 
 Smart defaults (TTY, rate limits, permissions); `--output json` for automation (schema is a contract); KISS; clean refactors over deprecation.
 
@@ -12,11 +12,11 @@ Rust 2024 + Tokio + Clap (derive) + Octocrab + multi-provider AI (OpenAI-compati
 
 - `aptu-cli` - CLI interface (Clap derive); binary: `aptu`
 - `aptu-core` - Core library: AI providers, GitHub API, security scanner, triage engine, cache, contribution recording, retry, bulk processing
-  - `facade/` - High-level CLI/FFI entry points (issues, pr_review)
+  - `facade/` - High-level CLI/FFI entry points (issues)
 
 ## Config & Data Paths (XDG)
 
-- `~/.config/aptu/config.toml` - provider, model, defaults, `[prompt]` byte limits, `[review]` budgets
+- `~/.config/aptu/config.toml` - provider, model, defaults, `[prompt]` byte limits
 - `~/.local/share/aptu/history.json` - contribution history (recorded automatically; no viewer command)
 
 ## Commands
@@ -41,7 +41,7 @@ Cargo profiles in workspace `Cargo.toml`: `release` (size-optimized, LTO, strip)
 - `AiProvider` trait (`ai/provider/mod.rs`) splits operation logic across `provider/{triage,review,label,http,parse}.rs`
 - User-prompt builders live in `ai/prompts/mod.rs`; do not inline them in provider files
 - Exponential backoff retry with `is_retryable_*` helpers in `aptu-core::retry`
-- Bulk processing via `aptu-core::process_bulk` (concurrent triage/review with progress callbacks)
+- Bulk processing via `aptu-core::process_bulk` (with progress callbacks)
 
 ### Security
 
@@ -53,8 +53,6 @@ Cargo profiles in workspace `Cargo.toml`: `release` (size-optimized, LTO, strip)
 ### GitHub Integration
 
 - Model-tier routing selects `small_model` or `large_model` based on estimated prompt size
-- Review context budgets in `[review]` (`ReviewConfig`): `max_diff_chars` 200k, `max_patch_chars_per_file` 25k; patches exceeding the per-file limit are dropped; `ReviewConfig::validate_consistency()` warns when `max_diff_chars` exceeds `max_prompt_chars`; runs at `AppConfig` load time
-- Inline comment dedup keys on `(path, line, side)`; `line=None` comments excluded from map; unchanged body skipped; changed body PATCH-updated in place
 - GitHub OAuth device flow; credentials stored in OS keyring; no `GITHUB_TOKEN` env var needed
 
 ### Prompts & Schemas
