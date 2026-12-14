@@ -9,6 +9,9 @@
 
 <h1 align="center">Aptu</h1>
 
+> [!CAUTION]
+> **Archived (December 2026, final release `v0.14.4`)**: This repository is no longer actively maintained and has been retired in favor of [furet.sh](https://github.com/clouatre-labs/furet.sh), a simplified, local-first deterministic code review CLI. The `aptu-dev` GitHub App and Cloudflare Worker have been undeployed. Existing crates (`aptu-core`, `aptu-cli`) remain on crates.io for reproducibility, and the Homebrew formula has been deprecated.
+
 aptu is an AI SDLC review harness for coding agents on GitHub (GitHub App, CLI, and GitHub Action): it assembles structured context before every AI call, so review quality does not depend on which surface or agent harness you use.
 
 <p align="center">
